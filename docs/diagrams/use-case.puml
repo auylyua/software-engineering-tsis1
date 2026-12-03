@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+
+actor Visitor
+
+rectangle "Personal Portfolio System" {
+  usecase "View introduction" as UC1
+  usecase "Explore education" as UC2
+  usecase "View technical skills" as UC3
+  usecase "Explore projects" as UC4
+  usecase "View personal journey" as UC5
+  usecase "Change language" as UC6
+  usecase "View contact links" as UC7
+  usecase "Read privacy statement" as UC8
+}
+
+Visitor -- UC1
+Visitor -- UC2
+Visitor -- UC3
+Visitor -- UC4
+Visitor -- UC5
+Visitor -- UC6
+Visitor -- UC7
+Visitor -- UC8
+@enduml

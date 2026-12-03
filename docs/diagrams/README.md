@@ -1,0 +1,1 @@
+Sitemap Mermaid source, desktop/mobile SVG wireframes and editable PlantUML diagrams are pre-implementation design drafts. Render UML with PlantUML for the report; check consistency after implementation. The component draft represents hosting and browser storage logically; JavaScript runs in the browser, not on the hosting server.

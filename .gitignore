@@ -1,0 +1,8 @@
+private-assets/
+private-evidence/
+*.ser
+*.sqlite3
+.env
+.env.*
+node_modules/
+.DS_Store
