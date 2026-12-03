@@ -46,7 +46,7 @@ p + p { margin-block-start: .85rem; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .75rem 1.5rem;
-  padding-block: 1.25rem 0;
+  padding-block: 1.5rem 0;
 }
 .wordmark { font: 1.45rem/1.2 var(--serif); text-decoration: none; }
 .language { font-size: .875rem; }
@@ -59,7 +59,6 @@ p + p { margin-block-start: .85rem; }
 }
 .language button[aria-pressed="true"] { background: var(--yellow); border-color: var(--ink); }
 .language button:disabled { color: var(--muted); }
-.language p { color: var(--muted); margin-block-start: .25rem; }
 nav { inline-size: 100%; border-block: 1px solid var(--rule); }
 nav ul, .profiles {
   display: flex;
@@ -77,7 +76,7 @@ nav a, .profiles a { display: inline-flex; align-items: center; min-block-size: 
   gap: clamp(1.5rem, 5vw, 5rem);
   align-items: center;
   padding: clamp(1.25rem, 6vw, 5rem);
-  margin-block-start: 1.5rem;
+  margin-block-start: clamp(1rem, 2.5vw, 2rem);
   background: var(--blue);
 }
 .hero-copy h1 { margin-block: .55rem 1.15rem; }
@@ -89,20 +88,48 @@ nav a, .profiles a { display: inline-flex; align-items: center; min-block-size: 
   background: var(--yellow);
   border: 1px solid var(--ink);
   font-weight: 650;
+  text-decoration: none;
 }
+.button:hover { background: #ffeaa0; }
 
-.placeholder {
+.media {
   display: grid;
-  place-items: center;
+  align-content: center;
+  gap: .5rem;
   min-block-size: 10rem;
+  min-inline-size: 0;
   padding: 1rem;
   border: 1px dashed var(--muted);
   background: var(--blue);
-  text-align: center;
 }
-.placeholder span { display: block; color: var(--muted); font-size: .875rem; }
-.hero-portrait { min-block-size: clamp(12rem, 29vw, 24rem); background: var(--yellow); }
+.media figcaption { font-size: .875rem; line-height: 1.4; }
+.media-status { display: block; color: var(--muted); }
+.media img { display: block; inline-size: 100%; block-size: auto; }
+.media img:not([src]) { display: none; }
+.media.has-image { border-style: solid; align-content: start; }
+.hero-portrait {
+  min-block-size: clamp(12rem, 29vw, 24rem);
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+.hero-portrait.has-image { min-block-size: 0; }
+.hero-portrait.has-image figcaption,
+.about-portrait.has-image figcaption { display: none; }
 .about-portrait { min-block-size: 11rem; }
+.about-portrait.has-image { min-block-size: 0; }
+.hero-portrait img, .about-portrait img { object-fit: cover; }
+.hero-portrait img {
+  aspect-ratio: 5 / 4;
+  object-position: 50% 50%;
+}
+.about-portrait.has-image {
+  inline-size: min(100%, 21rem);
+  justify-self: center;
+}
+.about-portrait img {
+  aspect-ratio: 3 / 4;
+  object-position: 50% 35%;
+}
 
 .section { padding-block: clamp(2rem, 5vw, 4.5rem); border-block-end: 1px solid var(--rule); }
 .section > h2 { margin-block-end: 1.25rem; }
@@ -125,12 +152,25 @@ nav a, .profiles a { display: inline-flex; align-items: center; min-block-size: 
 }
 .skill-list dt { font-weight: 650; }
 .project { border: 1px solid var(--rule); }
-.project .placeholder { border: 0; border-block-end: 1px dashed var(--muted); }
-.project:nth-child(2) .placeholder { background: var(--yellow); }
+.project-cover { border: 0; border-block-end: 1px solid var(--rule); }
+.project-cover img { aspect-ratio: 16 / 10; object-fit: contain; }
+.project:nth-child(2) .project-cover { background: var(--yellow); }
 .project-copy { padding: clamp(1rem, 3vw, 2rem); }
 .project-copy h3 { margin-block: .45rem .8rem; }
 .project-copy a { display: inline-block; margin-block-start: .85rem; }
 .tech { color: var(--muted); }
+.gallery { margin-block-start: 1.25rem; border-block-start: 1px solid var(--rule); }
+.gallery summary { padding-block: .75rem; cursor: pointer; font-weight: 650; }
+.gallery-grid { display: grid; gap: 1rem; }
+.gallery-grid .media { min-block-size: 0; }
+.hero-copy, .project-copy, .timeline, .section { overflow-wrap: anywhere; }
+@media (min-width: 45.01rem) {
+  .hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .about-portrait.has-image { justify-self: end; }
+  .about-layout p { font-size: 1.15rem; }
+  .project:nth-child(2) { margin-block-start: 2rem; }
+  .timeline { margin-inline-start: clamp(1rem, 9vw, 7rem); }
+}
 .timeline { list-style: none; margin: 0; padding: 0 0 0 1.25rem; border-inline-start: 2px solid var(--rule); }
 .timeline li + li { margin-block-start: 1rem; }
 .timeline h3 { margin-block-end: .25rem; }

@@ -2,22 +2,31 @@
 
 const languageKey = "portfolio-language";
 const languageButtons = document.querySelectorAll("[data-language]");
+const localizedText = document.querySelectorAll("[data-copy]");
+const localizedLabels = document.querySelectorAll("[data-label]");
+const mediaFigures = document.querySelectorAll("[data-image]");
+const description = document.querySelector('meta[name="description"]');
 
 function applyLanguage(language) {
-  const copy = portfolioTranslations[language] ?? portfolioTranslations.en;
+  const copy = portfolioTranslations[language];
 
-  document.documentElement.lang = copy === portfolioTranslations.en ? "en" : language;
+  document.documentElement.lang = language;
   document.title = copy.title;
-  document.querySelector('meta[name="description"]').content = copy.description;
-  document.querySelector(".language-options").setAttribute("aria-label", copy.languages);
-
-  document.querySelectorAll("[data-copy]").forEach((element) => {
-    element.textContent = copy[element.dataset.copy] ?? portfolioTranslations.en[element.dataset.copy];
+  description.content = copy.description;
+  localizedText.forEach((element) => {
+    element.textContent = copy[element.dataset.copy];
+  });
+  localizedLabels.forEach((element) => {
+    element.setAttribute("aria-label", copy[element.dataset.label]);
+  });
+  mediaFigures.forEach((figure) => {
+    const image = figure.querySelector("img");
+    if (image) {
+      image.alt = copy[figure.dataset.imageLabel];
+    }
   });
   languageButtons.forEach((button) => {
-    if (!button.disabled) {
-      button.setAttribute("aria-pressed", String(button.dataset.language === document.documentElement.lang));
-    }
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
   });
 }
 
@@ -25,23 +34,45 @@ let savedLanguage;
 try {
   savedLanguage = localStorage.getItem(languageKey);
 } catch {
-  // Browser storage may be unavailable.
+  // The English page remains available when storage is blocked.
 }
 
-const enabledLanguages = [...languageButtons].filter((button) => !button.disabled);
-const initialLanguage = enabledLanguages.find((button) => button.dataset.language === savedLanguage);
-applyLanguage(initialLanguage?.dataset.language ?? "en");
+applyLanguage(Object.hasOwn(portfolioTranslations, savedLanguage) ? savedLanguage : "en");
 
-enabledLanguages.forEach((button) => {
+languageButtons.forEach((button) => {
   button.addEventListener("click", () => {
     applyLanguage(button.dataset.language);
     try {
-      localStorage.setItem(languageKey, document.documentElement.lang);
+      localStorage.setItem(languageKey, button.dataset.language);
     } catch {
-      // The active language still works for this visit.
+      // The choice still applies for the current visit.
     }
   });
 });
+
+if (document.body.hasAttribute("data-local-media")) {
+  document.querySelectorAll(".gallery").forEach((gallery) => {
+    gallery.hidden = false;
+  });
+
+  mediaFigures.forEach((figure) => {
+    const image = document.createElement("img");
+    const status = figure.querySelector(".media-status");
+    image.alt = portfolioTranslations[document.documentElement.lang][figure.dataset.imageLabel];
+    image.loading = figure.dataset.loading;
+    image.addEventListener("load", () => {
+      figure.classList.add("has-image");
+      status.hidden = true;
+    }, { once: true });
+    image.addEventListener("error", () => {
+      status.dataset.copy = "mediaMissing";
+      status.textContent = portfolioTranslations[document.documentElement.lang].mediaMissing;
+      image.remove();
+    }, { once: true });
+    image.src = "preview-media/" + figure.dataset.image;
+    figure.prepend(image);
+  });
+}
 
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#section-nav");

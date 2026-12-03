@@ -1,24 +1,22 @@
 # Adina Nurbergenova — Personal Portfolio
 
-v0.1 is the English-first prototype for KBTU Software Engineering TSIS 1. It uses static HTML, CSS and JavaScript. See `INITIAL_PROMPT.md` and `docs/` for the project baseline.
+Iteration 2 of the KBTU Software Engineering TSIS 1 portfolio uses static HTML, CSS, and JavaScript. English is the default, and the EN, RU, and KZ controls switch the page in place. The selected language is saved locally when browser storage is available.
 
 ## Local preview
 
-From the repository root in PowerShell, stage the four public files in a temporary directory and serve that directory on loopback. Stop the server with Ctrl+C.
+From the repository root, run one of these commands:
 
 ```powershell
-$previewDir = Join-Path ([IO.Path]::GetTempPath()) ('adina-portfolio-' + [guid]::NewGuid())
-New-Item -ItemType Directory -Path "$previewDir/assets/css", "$previewDir/assets/js" -Force | Out-Null
-Copy-Item -LiteralPath index.html -Destination $previewDir
-Copy-Item -LiteralPath assets/css/styles.css -Destination "$previewDir/assets/css"
-Copy-Item -LiteralPath assets/js/translations.js, assets/js/app.js -Destination "$previewDir/assets/js"
-python -m http.server 8000 --bind 127.0.0.1 --directory "$previewDir"
+python preview.py
+python preview.py --media
 ```
 
-Open <http://127.0.0.1:8000/>. Stage the files again after editing to see the latest version.
+Open <http://127.0.0.1:8000/>. Stop the preview with Ctrl+C. Restart after editing to stage the latest files.
 
-## Prototype scope
+The first command shows the public placeholders. The second stages byte-for-byte copies of the eight allowlisted WebP files from `private-assets/` in a temporary directory, alongside the four public site files. The preview listens only on loopback and removes the staging directory on normal exit. It serves neither the repository root nor the private directory. If an image is missing, restore the prepared file or use the public preview.
 
-English is available. The visible RU and KZ controls are disabled pending the full translation pass. Portrait and screenshot slots are labeled pending approval. The project cards describe academic evidence and the Reading Progress Tracker card links to its supplied repository.
+## Publication and verification
 
-The deployable files are `index.html`, `assets/css/styles.css`, `assets/js/translations.js` and `assets/js/app.js`. The planned host is InfinityFree. Teacher checkpoints, media approvals, and release verification are pending. See `tests/test-plan.md` for the full acceptance suite.
+The public site consists of `index.html`, `assets/css/styles.css`, `assets/js/translations.js`, and `assets/js/app.js`. Leave the temporary media and preview script out of the publication files. The private images remain pending publication approval.
+
+See `docs/requirements.md` and `tests/test-plan.md` for the release criteria, and `tests/test-results.md` for verification status.
