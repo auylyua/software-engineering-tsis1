@@ -13,10 +13,11 @@ python preview.py --media
 
 Open <http://127.0.0.1:8000/>. Stop the preview with Ctrl+C. Restart after editing to stage the latest files.
 
-The first command shows the public placeholders. The second stages byte-for-byte copies of the eight allowlisted WebP files from `private-assets/` in a temporary directory, alongside the four public site files. The preview listens only on loopback and removes the staging directory on normal exit. It serves neither the repository root nor the private directory. If an image is missing, restore the prepared file or use the public preview.
+
+The first command stages the public site and any approved images. The second stages available allowlisted WebP files from `private-assets/` byte for byte in a temporary directory. Missing optional files are reported in the console and the page shows a localized fallback. The loopback server serves only the staging directory and removes it on normal exit.
 
 ## Publication and verification
 
-The public site consists of `index.html`, `assets/css/styles.css`, `assets/js/translations.js`, and `assets/js/app.js`. Leave the temporary media and preview script out of the publication files. The private images remain pending publication approval.
+Publish `index.html`, `assets/css/styles.css`, `assets/js/translations.js`, `assets/js/app.js`, and any individually approved image files. After recording permission, put the approved WebP in `assets/images/` using the figure's `data-image` filename and add `data-public-image` to that figure in `index.html`. Keep the same directory structure on the static host. Figures without the opt-in retain their approval-pending placeholders.
 
-See `docs/requirements.md` and `tests/test-plan.md` for the release criteria, and `tests/test-results.md` for verification status.
+Keep the local preview files outside the publication package. See the [license and attribution record](docs/license-and-attribution.md), [requirements traceability matrix](tests/requirements-traceability.md), and [test results](tests/test-results.md).

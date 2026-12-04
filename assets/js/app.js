@@ -38,6 +38,7 @@ try {
 }
 
 applyLanguage(Object.hasOwn(portfolioTranslations, savedLanguage) ? savedLanguage : "en");
+document.querySelector(".language").hidden = false;
 
 languageButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -50,29 +51,34 @@ languageButtons.forEach((button) => {
   });
 });
 
-if (document.body.hasAttribute("data-local-media")) {
-  document.querySelectorAll(".gallery").forEach((gallery) => {
-    gallery.hidden = false;
-  });
+const localMedia = document.body.hasAttribute("data-local-media");
+const mediaDirectory = localMedia ? "preview-media/" : "assets/images/";
+const activeMedia = [...mediaFigures].filter((figure) =>
+  localMedia || figure.hasAttribute("data-public-image")
+);
 
-  mediaFigures.forEach((figure) => {
-    const image = document.createElement("img");
-    const status = figure.querySelector(".media-status");
-    image.alt = portfolioTranslations[document.documentElement.lang][figure.dataset.imageLabel];
-    image.loading = figure.dataset.loading;
-    image.addEventListener("load", () => {
-      figure.classList.add("has-image");
-      status.hidden = true;
-    }, { once: true });
-    image.addEventListener("error", () => {
-      status.dataset.copy = "mediaMissing";
-      status.textContent = portfolioTranslations[document.documentElement.lang].mediaMissing;
-      image.remove();
-    }, { once: true });
-    image.src = "preview-media/" + figure.dataset.image;
-    figure.prepend(image);
-  });
-}
+activeMedia.forEach((figure) => {
+  const gallery = figure.closest(".gallery");
+  if (gallery) {
+    gallery.hidden = false;
+  }
+
+  const image = document.createElement("img");
+  const status = figure.querySelector(".media-status");
+  image.alt = portfolioTranslations[document.documentElement.lang][figure.dataset.imageLabel];
+  image.loading = figure.dataset.loading;
+  image.addEventListener("load", () => {
+    figure.classList.add("has-image");
+    status.hidden = true;
+  }, { once: true });
+  image.addEventListener("error", () => {
+    status.dataset.copy = "mediaMissing";
+    status.textContent = portfolioTranslations[document.documentElement.lang].mediaMissing;
+    image.remove();
+  }, { once: true });
+  image.src = mediaDirectory + figure.dataset.image;
+  figure.prepend(image);
+});
 
 const menu = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#section-nav");
@@ -105,6 +111,9 @@ nav.addEventListener("click", (event) => {
   }
 
   const heading = document.getElementById(link.hash.slice(1));
+  if (!heading) {
+    return;
+  }
   heading.tabIndex = -1;
   heading.focus({ preventScroll: true });
   setMenu(false);

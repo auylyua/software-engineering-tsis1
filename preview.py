@@ -2,6 +2,7 @@
 
 import argparse
 from functools import partial
+from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from shutil import copyfile
@@ -33,19 +34,45 @@ def stage_preview(destination, include_media):
         target.parent.mkdir(parents=True, exist_ok=True)
         copyfile(ROOT / filename, target)
 
+    page = destination / "index.html"
+    html = page.read_text(encoding="utf-8")
     if include_media:
-        media_directory = destination / "preview-media"
-        media_directory.mkdir()
-        for filename in PREVIEW_IMAGES:
-            copyfile(ROOT / "private-assets" / filename, media_directory / filename)
-        page = destination / "index.html"
-        html = page.read_text(encoding="utf-8")
+        copy_optional_images(ROOT / "private-assets", destination / "preview-media", PREVIEW_IMAGES)
         page.write_text(html.replace("<body>", '<body data-local-media>', 1), encoding="utf-8")
+    else:
+        approved = ApprovedImages()
+        approved.feed(html)
+        approved.close()
+        copy_optional_images(ROOT / "assets" / "images", destination / "assets" / "images", approved.files)
+
+
+class ApprovedImages(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.files = []
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if tag == "figure" and "data-public-image" in attrs and attrs.get("data-image") in PREVIEW_IMAGES:
+            self.files.append(attrs["data-image"])
+
+
+def copy_optional_images(source, destination, filenames):
+    for filename in filenames:
+        original = source / filename
+        if not original.is_file():
+            print(f"Optional image unavailable: {filename}", flush=True)
+            continue
+        destination.mkdir(parents=True, exist_ok=True)
+        try:
+            copyfile(original, destination / filename)
+        except FileNotFoundError:
+            print(f"Optional image unavailable: {filename}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--media", action="store_true", help="Stage the eight authorized local images.")
+    parser.add_argument("--media", action="store_true", help="Stage available authorized local images.")
     args = parser.parse_args()
     try:
         with TemporaryDirectory(prefix="adina-portfolio-") as directory:

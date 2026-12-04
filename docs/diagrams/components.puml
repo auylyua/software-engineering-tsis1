@@ -1,25 +1,32 @@
 @startuml
 skinparam componentStyle rectangle
 
-node "Visitor's Browser" {
-    component "Rendered Website" as Browser
-    database "localStorage\nLanguage Preference" as Storage
+node "Visitor's browser" {
+    component "Rendered HTML / CSS" as DOM
+    component "JavaScript runtime\n(app.js)" as App
+    artifact "Translation data\n(translations.js)" as Copy
+    database "localStorage\nLanguage preference for this origin" as Storage
 }
 
-node "InfinityFree Hosting" {
-    artifact "index.html" as HTML
-    artifact "styles.css" as CSS
-    artifact "app.js" as JS
-    artifact "translations.js" as Content
-    folder "Media Assets" as Images
+node "Static hosting (planned InfinityFree)" {
+    artifact "index.html + assets/css/styles.css" as Page
+    artifact "assets/js/app.js + translations.js" as Scripts
+    folder "assets/images/\nApproved image resources only" as Images
 }
 
-Browser --> HTML : HTTPS request
-HTML ..> CSS : stylesheet
-HTML ..> JS : script
-HTML ..> Images : displays images
-JS ..> Content : reads translations
-JS ..> Storage : saves language
-JS ..> Browser : updates interface
+node "Local preview (127.0.0.1 only)" {
+    folder "Temporary static copy" as Local
+    folder "preview-media/\nOptional allowlisted local images" as Private
+}
+
+DOM --> Page : HTTPS GET
+App ..> Scripts : downloaded script
+Copy ..> Scripts : downloaded translation data
+App --> Copy : reads locale strings
+App --> Storage : reads/writes preference
+App --> DOM : updates text, labels and image sources
+DOM --> Images : HTTPS GET for opted-in figures
+DOM --> Local : HTTP GET in local preview
+DOM --> Private : HTTP GET in --media mode
 
 @enduml

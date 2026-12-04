@@ -58,7 +58,6 @@ p + p { margin-block-start: .85rem; }
   background: transparent;
 }
 .language button[aria-pressed="true"] { background: var(--yellow); border-color: var(--ink); }
-.language button:disabled { color: var(--muted); }
 nav { inline-size: 100%; border-block: 1px solid var(--rule); }
 nav ul, .profiles {
   display: flex;
@@ -105,7 +104,6 @@ nav a, .profiles a { display: inline-flex; align-items: center; min-block-size: 
 .media figcaption { font-size: .875rem; line-height: 1.4; }
 .media-status { display: block; color: var(--muted); }
 .media img { display: block; inline-size: 100%; block-size: auto; }
-.media img:not([src]) { display: none; }
 .media.has-image { border-style: solid; align-content: start; }
 .hero-portrait {
   min-block-size: clamp(12rem, 29vw, 24rem);
