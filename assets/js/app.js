@@ -28,6 +28,7 @@ function applyLanguage(language) {
   languageButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
   });
+  document.dispatchEvent(new Event("portfolio-languagechange"));
 }
 
 let savedLanguage;
@@ -121,3 +122,132 @@ nav.addEventListener("click", (event) => {
 
 mobile.addEventListener("change", syncMenu);
 syncMenu();
+
+if (localMedia) {
+  const previewLimit = 30;
+  let activePreview = null;
+
+  document.querySelector(".audio-preview-hint").hidden = false;
+
+  const previews = [...document.querySelectorAll("[data-preview-audio]")].map((card) => {
+    const art = card.querySelector(".song-art");
+    const track = card.querySelector("h3");
+    const button = document.createElement("button");
+    const status = document.createElement("p");
+
+    button.className = "record-button";
+    button.type = "button";
+    button.setAttribute("aria-pressed", "false");
+    status.id = track.id + "-preview-status";
+    status.className = "audio-preview-status";
+    status.setAttribute("role", "status");
+    button.setAttribute("aria-describedby", status.id);
+
+    art.removeAttribute("aria-hidden");
+    art.prepend(button);
+    button.append(art.querySelector(".song-record"));
+    art.after(status);
+
+    return { button, track, status, filename: card.dataset.previewAudio, message: "" };
+  });
+
+  function updatePreviewText(preview) {
+    const copy = portfolioTranslations[document.documentElement.lang];
+    preview.button.setAttribute("aria-label", copy.audioPreviewLabel + " — " + preview.track.textContent);
+    preview.status.textContent = preview.message ? copy[preview.message] : "";
+  }
+
+  function setPreviewMessage(preview, message) {
+    preview.message = message;
+    updatePreviewText(preview);
+  }
+
+  function stopPreview(session = activePreview) {
+    if (!session || session !== activePreview) {
+      return;
+    }
+
+    activePreview = null;
+    clearTimeout(session.timer);
+    session.preview.button.setAttribute("aria-pressed", "false");
+    session.audio.pause();
+    if (session.audio.readyState > 0) {
+      session.audio.currentTime = 0;
+    }
+    session.audio.removeAttribute("src");
+    session.audio.load();
+  }
+
+  function startPreview(preview) {
+    stopPreview();
+    setPreviewMessage(preview, "");
+
+    const audio = new Audio();
+    const session = { audio, preview, timer: null };
+    activePreview = session;
+    audio.preload = "none";
+    audio.src = "preview-media/audio/" + encodeURIComponent(preview.filename) + "#t=0," + previewLimit;
+
+    function reportFailure(message) {
+      if (activePreview === session) {
+        stopPreview(session);
+        setPreviewMessage(preview, message);
+      }
+    }
+
+    audio.addEventListener("playing", () => {
+      if (activePreview === session) {
+        preview.button.setAttribute("aria-pressed", "true");
+        session.timer = setTimeout(() => stopPreview(session), previewLimit * 1000);
+      }
+    }, { once: true });
+    audio.addEventListener("timeupdate", () => {
+      if (audio.currentTime >= previewLimit) {
+        stopPreview(session);
+      }
+    });
+    audio.addEventListener("ended", () => stopPreview(session), { once: true });
+    audio.addEventListener("pause", () => stopPreview(session), { once: true });
+    audio.addEventListener("error", () => reportFailure("audioPreviewMissing"), { once: true });
+
+    audio.play().catch((error) => {
+      reportFailure(error.name === "NotAllowedError" ? "audioPreviewBlocked" : "audioPreviewMissing");
+    });
+  }
+
+  previews.forEach((preview) => {
+    const { button } = preview;
+    updatePreviewText(preview);
+
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && activePreview?.preview !== preview) {
+        startPreview(preview);
+      }
+    });
+    button.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse" && activePreview?.preview === preview) {
+        stopPreview();
+      }
+    });
+    button.addEventListener("click", () => {
+      if (activePreview?.preview === preview && button.getAttribute("aria-pressed") === "true") {
+        stopPreview();
+      } else {
+        startPreview(preview);
+      }
+    });
+    button.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && activePreview?.preview === preview) {
+        stopPreview();
+      }
+    });
+  });
+
+  document.addEventListener("portfolio-languagechange", () => previews.forEach(updatePreviewText));
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopPreview();
+    }
+  });
+  window.addEventListener("pagehide", () => stopPreview());
+}

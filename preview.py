@@ -15,6 +15,7 @@ PUBLIC_FILES = (
     "assets/css/styles.css",
     "assets/js/translations.js",
     "assets/js/app.js",
+    "assets/decor/stickers.svg",
 )
 PREVIEW_IMAGES = (
     "portrait-main.webp",
@@ -28,6 +29,13 @@ PREVIEW_IMAGES = (
 )
 
 
+PREVIEW_AUDIO = (
+    "Бәрінен де сен сұлу - Asyl Mura.mp3",
+    "Куэ бол - Дос-Мукасан.mp3",
+    "Men Qazaq - Yerbolat Qudaibergenov.mp3",
+)
+
+
 def stage_preview(destination, include_media):
     for filename in PUBLIC_FILES:
         target = destination / filename
@@ -37,13 +45,16 @@ def stage_preview(destination, include_media):
     page = destination / "index.html"
     html = page.read_text(encoding="utf-8")
     if include_media:
-        copy_optional_images(ROOT / "private-assets", destination / "preview-media", PREVIEW_IMAGES)
+        copy_optional_media(ROOT / "private-assets", destination / "preview-media", PREVIEW_IMAGES)
+        copy_optional_media(
+            ROOT / "private-assets" / "audio", destination / "preview-media" / "audio", PREVIEW_AUDIO
+        )
         page.write_text(html.replace("<body>", '<body data-local-media>', 1), encoding="utf-8")
     else:
         approved = ApprovedImages()
         approved.feed(html)
         approved.close()
-        copy_optional_images(ROOT / "assets" / "images", destination / "assets" / "images", approved.files)
+        copy_optional_media(ROOT / "assets" / "images", destination / "assets" / "images", approved.files)
 
 
 class ApprovedImages(HTMLParser):
@@ -57,27 +68,36 @@ class ApprovedImages(HTMLParser):
             self.files.append(attrs["data-image"])
 
 
-def copy_optional_images(source, destination, filenames):
+def copy_optional_media(source, destination, filenames):
     for filename in filenames:
         original = source / filename
         if not original.is_file():
-            print(f"Optional image unavailable: {filename}", flush=True)
+            print(f"Optional media unavailable: {filename}", flush=True)
             continue
         destination.mkdir(parents=True, exist_ok=True)
         try:
             copyfile(original, destination / filename)
         except FileNotFoundError:
-            print(f"Optional image unavailable: {filename}", flush=True)
+            print(f"Optional media unavailable: {filename}", flush=True)
+
+
+class PreviewRequestHandler(SimpleHTTPRequestHandler):
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionAbortedError, ConnectionResetError):
+            # Leaving a record may cancel its audio request mid-transfer.
+            pass
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--media", action="store_true", help="Stage available authorized local images.")
+    parser.add_argument("--media", action="store_true", help="Stage available authorized local images and audio.")
     args = parser.parse_args()
     try:
         with TemporaryDirectory(prefix="adina-portfolio-") as directory:
             stage_preview(Path(directory), args.media)
-            handler = partial(SimpleHTTPRequestHandler, directory=directory)
+            handler = partial(PreviewRequestHandler, directory=directory)
             with ThreadingHTTPServer(("127.0.0.1", 8000), handler) as server:
                 print("Portfolio preview: http://127.0.0.1:8000/ (Ctrl+C to stop)", flush=True)
                 server.serve_forever()

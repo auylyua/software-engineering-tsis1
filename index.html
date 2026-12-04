@@ -31,6 +31,7 @@
         <li><a data-copy="journey" href="#journey">My Journey</a></li>
         <li><a data-copy="interests" href="#interests">Beyond the Code</a></li>
         <li><a data-copy="future" href="#future">Future Plans</a></li>
+        <li><a data-copy="musicCorner" href="#music">Music Corner</a></li>
         <li><a data-copy="contact" href="#contact">Contact</a></li>
         <li><a data-copy="privacy" href="#privacy">Privacy</a></li>
       </ul>
@@ -45,21 +46,31 @@
         <p data-copy="tagline">Exploring technology, discovering the world of data, and enjoying the little things in life.</p>
         <a data-copy="cta" href="#projects" class="button">Explore projects</a>
       </div>
-      <figure class="media hero-portrait" data-image="portrait-main.webp" data-image-label="portraitMain" data-loading="eager">
+      <div class="hero-collage">
+        <div class="sticker-strip hero-stickers" aria-hidden="true"><svg class="sticker float-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg><svg class="sticker sway-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#bow"/></svg></div>
+        <figure class="media hero-portrait" data-image="portrait-main.webp" data-image-label="portraitMain" data-loading="eager">
           <figcaption><span data-copy="portraitMain">Main portrait of Adina</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
+        <div class="sticker-strip hero-stickers hero-stickers-bottom" aria-hidden="true"><svg class="sticker float-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg></div>
+      </div>
     </section>
-    <section class="section " aria-labelledby="about">
+    <section class="section about-page" aria-labelledby="about">
       <h2 data-copy="about" id="about">About Me</h2>
       <div class="split about-layout">
-        <p data-copy="biography">I am a third-year Information Systems student at KBTU. My interest in technology began during my school years, when I discovered programming and web development. At university, I became interested in Java and data analytics. I am currently exploring data engineering and discovering which area of IT suits me best.</p>
+        <div class="about-note">
+          <p data-copy="biography">I am a third-year Information Systems student at KBTU. My interest in technology began during my school years, when I discovered programming and web development. At university, I became interested in Java and data analytics. I am currently exploring data engineering and discovering which area of IT suits me best.</p>
+          <div class="sticker-strip about-stickers" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#book-stack"/></svg><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#tea"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg><svg class="sticker sway-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#flower"/></svg></div>
+        </div>
         <figure class="media about-portrait" data-image="portrait-about.webp" data-image-label="portraitAbout" data-loading="lazy">
           <figcaption><span data-copy="portraitAbout">Adina’s About portrait</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
       </div>
     </section>
-    <section class="section " aria-labelledby="education">
-      <h2 data-copy="education" id="education">Education</h2>
+    <section class="section education-page" aria-labelledby="education">
+      <div class="scrapbook-heading">
+        <h2 data-copy="education" id="education">Education</h2>
+        <div class="sticker-strip" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#notebook"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#book-stack"/></svg><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg></div>
+      </div>
       <p data-copy="educationText">Third-year Information Systems student at Kazakh-British Technical University (KBTU). Previously studied at Lyceum School No. 16 in Atyrau.</p>
       <h3 data-copy="subjects">Selected subjects</h3>
       <div class="subject-grid">
@@ -78,18 +89,24 @@
       </div>
       <p><strong data-copy="studying">Currently studying</strong> · <span data-copy="subjectStorage">Data Storage and Analysis.</span></p>
     </section>
-    <section class="section " aria-labelledby="skills">
-      <h2 data-copy="skills" id="skills">Skills</h2>
+    <section class="section skills-page" aria-labelledby="skills">
+      <div class="scrapbook-heading">
+        <h2 data-copy="skills" id="skills">Skills</h2>
+        <div class="sticker-strip" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#laptop"/></svg><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg></div>
+      </div>
       <dl class="skill-list">
-        <div><dt data-copy="universitySkills">University experience</dt><dd>Java, Python (NumPy, Pandas), SQL, C++, Angular, Django, HTML, CSS, JavaScript</dd></div>
+        <div><dt data-copy="universitySkills">University experience</dt><dd><ul class="skill-tags" role="list">
+          <li>Java</li><li>Python (NumPy, Pandas)</li><li>SQL</li><li>C++</li><li>Angular</li><li>Django</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+        </ul></dd></div>
         <div><dt data-copy="currentInterests">Current interests</dt><dd data-copy="dataInterests">Data analytics and data engineering</dd></div>
         <div><dt data-copy="earlier">Earlier exposure</dt><dd data-copy="earlierSkills">C#, Unreal Engine, graphic and video editing</dd></div>
       </dl>
     </section>
-    <section class="section " aria-labelledby="projects">
+    <section class="section projects-page" aria-labelledby="projects">
       <h2 data-copy="projects" id="projects">Projects</h2>
       <div class="project-grid">
         <article class="project">
+          <div class="sticker-strip project-stickers" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#book-stack"/></svg></div>
           <figure class="media project-cover" data-image="reading-home.webp" data-image-label="readingHome" data-loading="lazy">
           <figcaption><span data-copy="readingHome">Reading tracker home page</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
@@ -113,6 +130,7 @@
           </div>
         </article>
         <article class="project">
+          <div class="sticker-strip project-stickers" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg></div>
           <figure class="media project-cover" data-image="university-blocking.webp" data-image-label="universityBlocking" data-loading="lazy">
           <figcaption><span data-copy="universityBlocking">Account blocking in the console</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
@@ -136,28 +154,106 @@
         </article>
       </div>
     </section>
-    <section class="section " aria-labelledby="journey">
-      <h2 data-copy="journey" id="journey">My Journey</h2>
-      <ol class="timeline">
+    <section class="section journey-page" aria-labelledby="journey">
+      <div class="scrapbook-heading journey-heading">
+        <h2 data-copy="journey" id="journey">My Journey</h2>
+        <div class="sticker-strip" aria-hidden="true"><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#cloud"/></svg><svg class="sticker float-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#notebook"/></svg></div>
+        <div class="flight" aria-hidden="true">
+          <svg class="flight-trail" viewBox="0 0 160 76" focusable="false"><path d="M18 62C36 58 34 21 62 28S91 65 120 26" /></svg>
+          <svg class="sticker flight-plane" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#plane"/></svg>
+        </div>
+      </div>
+      <div class="journey-map">
+        <svg class="journey-path" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M32 0C32 48 68 53 68 100S32 154 32 200 68 251 68 300 32 350 32 400 68 455 68 500"/>
+        </svg>
+        <ol class="timeline" role="list">
         <li><h3 data-copy="childhood">Childhood</h3><p data-copy="childhoodText">Making little school books with my grandmother sparked my interest in computers.</p></li>
         <li><h3 data-copy="middleSchool">Middle school</h3><p data-copy="middleText">I participated in swimming and karate.</p></li>
         <li><h3 data-copy="gradeEight">Grade 8</h3><p data-copy="gradeText">I discovered CodeMonkey and took my first programming courses.</p></li>
         <li><h3 data-copy="highSchool">High school</h3><p data-copy="highText">I explored web development, C#, C++, design and Unreal Engine. I took first place in a school ICT Olympiad.</p></li>
         <li><h3 data-copy="kbtu">KBTU</h3><p data-copy="kbtuText">I enjoyed Java in my second year and am now exploring data engineering.</p></li>
-      </ol>
+        </ol>
+      </div>
     </section>
     <div class="split closing">
     <section class="section interests" aria-labelledby="interests">
       <h2 data-copy="interests" id="interests">Beyond the Code</h2>
       <p data-copy="interestsText">Outside my studies, I enjoy listening to music and watching anime or movies when I have a free evening. I especially value spending time talking with my family after classes. During middle school, I also participated in swimming and karate.</p>
+      <ul class="hobby-list" role="list">
+        <li>
+          <svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#music"/></svg>
+          <span data-copy="hobbyMusic">Music</span>
+        </li>
+        <li>
+          <svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#film"/></svg>
+          <span data-copy="hobbyFilm">Anime and movies</span>
+        </li>
+        <li>
+          <svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#tea"/></svg>
+          <span data-copy="hobbyFamily">Family conversations</span>
+        </li>
+        <li>
+          <svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#swim"/></svg>
+          <span data-copy="hobbySwimming">Swimming</span>
+        </li>
+        <li>
+          <svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#karate"/></svg>
+          <span data-copy="hobbyKarate">Karate</span>
+        </li>
+        <li>
+          <svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#laptop"/></svg>
+          <span data-copy="hobbyCoding">Programming courses</span>
+        </li>
+      </ul>
     </section>
     <section class="section future" aria-labelledby="future">
       <h2 data-copy="future" id="future">Future Plans</h2>
       <p data-copy="futureText">I am exploring different areas of IT, especially data analytics, data engineering and software development. I want to gain practical experience and find a career direction that matches my interests.</p>
     </section>
     </div>
+    <section class="section music" aria-labelledby="music">
+      <div class="scrapbook-heading">
+        <h2 data-copy="musicCorner" id="music">Music Corner</h2>
+        <div class="sticker-strip" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#record"/></svg><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg></div>
+      </div>
+      <p class="audio-preview-hint" data-copy="audioPreviewHint" hidden>Hover over a record, or select it to play or stop a 30-second preview.</p>
+      <ul class="song-list" role="list">
+        <li class="song-card" data-preview-audio="Бәрінен де сен сұлу - Asyl Mura.mp3">
+          <div class="song-art" aria-hidden="true">
+            <svg class="sticker song-record" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#record"/></svg>
+            <svg class="sticker song-star" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg>
+          </div>
+          <h3 id="track-title-1" lang="kk">Бәрінен де сен сұлу</h3>
+          <p class="song-artist">Asyl Müra, Құрманай Омарова</p>
+          <a class="spotify-link" id="spotify-label-1" aria-labelledby="spotify-label-1 track-title-1" data-copy="listenOnSpotify" href="https://open.spotify.com/track/5zI1PNTNwG42YW1mKbokCY">Listen on Spotify</a>
+        </li>
+        <li class="song-card" data-preview-audio="Куэ бол - Дос-Мукасан.mp3">
+          <div class="song-art" aria-hidden="true">
+            <svg class="sticker song-record" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#record"/></svg>
+            <svg class="sticker song-star" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg>
+          </div>
+          <h3 id="track-title-2" lang="kk">Куә бол</h3>
+          <p class="song-artist">Asyl Müra, Дос-Мұқасан</p>
+          <a class="spotify-link" id="spotify-label-2" aria-labelledby="spotify-label-2 track-title-2" data-copy="listenOnSpotify" href="https://open.spotify.com/track/2rsHg44RC3YKZlDAwNunHK">Listen on Spotify</a>
+        </li>
+        <li class="song-card" data-preview-audio="Men Qazaq - Yerbolat Qudaibergenov.mp3">
+          <div class="song-art" aria-hidden="true">
+            <svg class="sticker song-record" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#record"/></svg>
+            <svg class="sticker song-star" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg>
+          </div>
+          <h3 id="track-title-3" lang="kk-Latn">Men Qazaq</h3>
+          <p class="song-artist">Yerbolat Qudaibergenov</p>
+          <a class="spotify-link" id="spotify-label-3" aria-labelledby="spotify-label-3 track-title-3" data-copy="listenOnSpotify" href="https://open.spotify.com/track/13DJLKr2oUHP2pQVndl0gg">Listen on Spotify</a>
+        </li>
+      </ul>
+    </section>
   </main>
   <footer class="wrap split footer">
+    <div class="footer-note">
+      <p class="farewell" data-copy="farewell">Thanks for stopping by!</p>
+      <div class="sticker-strip" aria-hidden="true"><svg class="sticker float-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg><svg class="sticker sway-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#flower"/></svg><svg class="sticker sway-sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#bow"/></svg></div>
+    </div>
     <section class="section " aria-labelledby="contact">
       <h2 data-copy="contact" id="contact">Contact</h2>
       <ul class="profiles">

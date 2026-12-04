@@ -122,6 +122,16 @@ EN: I am exploring different areas of IT, especially data analytics, data engine
 RU: Я изучаю разные направления IT, особенно аналитику данных, инженерию данных и разработку ПО. Хочу получить практический опыт и найти подходящее мне направление.
 KK: IT саласының әртүрлі бағыттарын, әсіресе деректерді талдау, деректер инженериясы және бағдарламалық жасақтама әзірлеуді зерттеп жүрмін. Тәжірибе жинап, қызығушылықтарыма сай бағыт тапқым келеді.
 
+## Music Corner
+
+Three favorite tracks supplied by the portfolio owner. Use the original titles and artist credits in EN, RU, and KK. Only the section heading and link label are localized. The links open Spotify's track pages.
+
+| Track | Artist | Spotify |
+| --- | --- | --- |
+| Бәрінен де сен сұлу | Asyl Müra, Құрманай Омарова | [Listen on Spotify](https://open.spotify.com/track/5zI1PNTNwG42YW1mKbokCY) |
+| Куә бол | Asyl Müra, Дос-Мұқасан | [Listen on Spotify](https://open.spotify.com/track/2rsHg44RC3YKZlDAwNunHK) |
+| Men Qazaq | Yerbolat Qudaibergenov | [Listen on Spotify](https://open.spotify.com/track/13DJLKr2oUHP2pQVndl0gg) |
+
 ## Contact
 GitHub: https://github.com/auylyua
 LinkedIn: https://www.linkedin.com/in/adina-nurbergenova-12a9bb359/

@@ -32,3 +32,35 @@ Executed on 2026-12-04 on Windows against the uncommitted release-readiness chan
 The first harness stopped at an anchor-count assertion because it included the Projects call to action as a second link to the same section. Counting unique section targets resolved the harness assertion. No gallery defect was confirmed in the regression run.
 
 See the [traceability matrix](requirements-traceability.md) for outstanding checks. The results above do not establish final media approval, hosted behavior, or a Lighthouse score.
+
+## Iteration 3 visual-polish regression
+
+Executed on 2026-12-04 on Windows in headless Chrome 158.0.8127.37 and Edge 158.0.4370.45. The temporary harness used synthetic WebPs for both approved-public and opt-in local-media cases.
+
+- Both browsers passed EN/RU/KZ switching, section retention, language restore, blocked-storage fallback, mobile menu and focus checks, and no horizontal overflow at 320, 375, 768, 1440 and 1920 px in all locales.
+- Both passed checks for five timeline entries in factual order, six translated hobby labels with hidden decorative icons, two unlinked music placeholders, and the translated footer note. Forced reduced motion disabled the navigation transition.
+- Both passed gallery open/close behavior, missing-image fallback, public opt-in filtering, and the synthetic hero's localized alt text, cover crop, and 5:4 ratio. Private originals were not read.
+- Both JavaScript files passed `node --check`. The public page returned HTTP 200 via `python -m http.server 0 --bind 127.0.0.1` against a staged copy. `git diff --check` passed.
+
+The first fixture run received an unexpected HTTP 404 on port 8000. The completed run used a dedicated loopback port. Manual visual review with the original photos, confirmed song titles and links, Firefox, and Lighthouse remain pending.
+
+## Pastel Scrapbook redesign regression
+
+Executed on 2026-12-04 on Windows in headless Chrome and Edge. The three browser scenarios (public opt-in, private preview and blocked storage) used synthetic WebPs and passed in both browsers.
+
+- All 34 sticker placements referenced valid local SVG symbols, and the sprite rendered in the browser. The browser measured the hero sticker strips outside the synthetic image. Extra decorations were hidden on mobile.
+- The desktop timeline showed its winding path and alternated milestones one per row in their original order. The mobile layout used a simpler vertical path. Four music slots and six labeled hobby illustrations were present.
+- Browser checks covered portrait crop rules, gallery opening and closing, missing media fallbacks, localized text and metadata, navigation focus, localStorage, and layout overflow at 320, 375, 768, 1440 and 1920 px in all three languages. Forced reduced motion disabled transitions, airplane flight, floating stickers and timeline reveals.
+- Both JavaScript syntax checks and `git diff --check` passed. The public staging directory served all five files, including the SVG sprite, on loopback. Synthetic fixture checks excluded unstaged assets and private directories.
+
+Manual appearance and hover feel with the original photographs, Firefox, and Lighthouse remain pending. No private photographs or screenshots were read in this run.
+
+## Music Corner track update
+
+On 2026-12-04, headless Chrome and Edge passed the public, local synthetic-media, and blocked-storage fixtures. The Music Corner had exactly three cards with the supplied titles, artist credits, Spotify URLs, and local record and star artwork. Checks verified the single-column layout at 375 px, the equal-width row at 1440 px, all three interface locales, and that reduced motion disables the record transition. The broader fixture also checked layout overflow at 320, 375, 768, 1440, and 1920 px. Both JavaScript syntax checks and `git diff --check` passed. Spotify returned matching track pages for the three URLs. Audio playback was not tested.
+
+## Local Music Corner audio previews
+
+Headless Chrome and Edge decoded each of the three supplied MP3s over loopback with test audio muted. Normal and forced reduced-motion runs covered hover start, pointer leave, one active song, click toggle, simulated touch events, Escape, localized labels, missing audio, and the click fallback after a simulated autoplay denial. A simulated clock exercised the 30-second wall timer; accelerated playback of the first MP3 exercised the real media-time cutoff. A concurrent harness run intermittently timed out while initializing a frame. The isolated Chrome reduced-motion rerun passed.
+
+The three staged MP3s matched their originals byte for byte and were served as audio/mpeg in media preview mode. Requests for the same paths in public mode and for an unlisted MP3 returned 404. Git ignored the private audio directory and tracked no files under it. Both JavaScript syntax checks, Python parsing, and git diff --check passed. Physical touch devices and audible output were not tested.
