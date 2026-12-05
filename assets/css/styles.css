@@ -50,6 +50,10 @@ p + p { margin-block-start: .85rem; }
 }
 .wordmark { font: 1.45rem/1.2 var(--serif); text-decoration: none; }
 .language { font-size: .875rem; }
+@media (width > 45rem) {
+  /* Keep the masthead height stable while deferred scripts initialize. */
+  .language[hidden] { display: block !important; visibility: hidden; }
+}
 .language-options { display: flex; flex-wrap: wrap; gap: .25rem; }
 .language button, .menu-toggle {
   min-block-size: 2.75rem;
@@ -611,4 +615,70 @@ nav a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
 @keyframes milestone-in {
   from { opacity: .72; translate: 0 .45rem; }
   to { opacity: 1; translate: none; }
+}
+
+.back-to-top {
+  position: fixed;
+  z-index: 2;
+  inset-inline-end: max(.75rem, env(safe-area-inset-right));
+  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  opacity: 0;
+  visibility: hidden;
+  touch-action: manipulation;
+}
+.back-to-top-face {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 1px solid var(--ink);
+  border-radius: .7rem;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: var(--journal-shadow);
+}
+.back-to-top svg { inline-size: 1.9rem; block-size: 1.9rem; }
+.back-to-top.is-visible { opacity: 1; visibility: visible; }
+.back-to-top:focus-visible .back-to-top-face { background: #ffeaa0; }
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top:hover .back-to-top-face { background: #ffeaa0; }
+}
+@media (max-width: 45rem) {
+  .back-to-top {
+    inset-inline-end: calc(1rem + env(safe-area-inset-right));
+    inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+  }
+  @supports (height: 100svh) {
+    .back-to-top {
+      /* Anchor to the smaller viewport so retracting browser bars do not pull it down. */
+      inset-block-start: max(0px, calc(100svh - 3.75rem - env(safe-area-inset-bottom)));
+      inset-block-end: auto;
+    }
+  }
+  html { scroll-padding-block-end: calc(4.25rem + env(safe-area-inset-bottom)); }
+  body { padding-block-end: calc(4.25rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-to-top { transition: opacity 220ms ease-out; }
+  /* The outer link owns placement; only its inner face moves on interaction. */
+  .back-to-top-face {
+    transform: scale(.8);
+    transition: transform 220ms ease-out, background-color 220ms ease-out;
+  }
+  .back-to-top.is-visible .back-to-top-face { transform: scale(1); }
+  .back-to-top-arrow, .back-to-top-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 220ms ease-out;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .back-to-top.is-visible:hover .back-to-top-face { transform: translateY(-4px) scale(1.1); }
+    .back-to-top:hover .back-to-top-arrow { transform: translateY(-2px); }
+    .back-to-top:hover .back-to-top-sparkle { transform: rotate(18deg); }
+  }
+  .back-to-top.is-visible:is(:active, .is-touch-pressed) .back-to-top-face { transform: scale(.9); }
 }

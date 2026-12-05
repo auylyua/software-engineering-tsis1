@@ -53,8 +53,9 @@ The project follows an Agile development approach supported by AI coding assista
 | FR-12 | The website shall display a short privacy statement.                                                            | Must     |
 | FR-13 | The website shall allow visitors to view additional project screenshots.                                        | Should   |
 | FR-14 | The website shall remember the selected language when the page is reloaded, where browser storage is available. | Should   |
+| FR-15 | The website shall provide a localized Back to Top control after approximately 400 px of scroll. It shall support keyboard navigation, return focus to the page header, respect reduced-motion settings, and keep mobile headings and controls unobstructed. | Should |
 
-**Итого: 14 Functional Requirements вместо минимальных 8.**
+**Итого: 15 Functional Requirements вместо минимальных 8.**
 
 ## **1.5 Non-functional Requirements**
 
@@ -182,6 +183,10 @@ Related requirements: FR-10, NFR-03As a keyboard user, I want to navigate the we
 **Then:** Interactive elements receive visible focus and can be activated using the keyboard.
 
 Итого 8 User Stories. Дополнительные критерии для сохранения языка, безопасности, производительности и совместимости будут включены в тестовый план.
+
+### v1.0 scope clarification
+
+FR-01 through FR-15 and AC-01 through AC-08 retain their original identifiers. The final public implementation includes scrapbook SVG artwork and Spotify track links in addition to the core portfolio. The recordings used by the optional local preview are outside the public release. See the [traceability matrix](../tests/requirements-traceability.md) and [release notes](release-notes-v1.0.md) for verification and outstanding assignment work.
 
 ## **1.7 Project risks**
 

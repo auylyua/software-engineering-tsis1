@@ -8,15 +8,16 @@ node "Visitor's browser" {
     database "localStorage\nLanguage preference for this origin" as Storage
 }
 
-node "Static hosting (planned InfinityFree)" {
+node "Static hosting (InfinityFree)" {
     artifact "index.html + assets/css/styles.css" as Page
     artifact "assets/js/app.js + translations.js" as Scripts
     folder "assets/images/\nApproved image resources only" as Images
+    artifact "assets/decor/stickers.svg" as Stickers
 }
 
 node "Local preview (127.0.0.1 only)" {
     folder "Temporary static copy" as Local
-    folder "preview-media/\nOptional allowlisted local images" as Private
+    folder "preview-media/\nOptional allowlisted local images and audio" as Private
 }
 
 DOM --> Page : HTTPS GET
@@ -26,6 +27,7 @@ App --> Copy : reads locale strings
 App --> Storage : reads/writes preference
 App --> DOM : updates text, labels and image sources
 DOM --> Images : HTTPS GET for opted-in figures
+DOM --> Stickers : HTTPS GET for sticker artwork
 DOM --> Local : HTTP GET in local preview
 DOM --> Private : HTTP GET in --media mode
 

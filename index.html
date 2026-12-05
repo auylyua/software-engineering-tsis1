@@ -5,19 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Adina Nurbergenova’s personal portfolio, featuring her Information Systems studies, skills and academic projects.">
   <title>Adina Nurbergenova | Personal Portfolio</title>
+  <link rel="preload" as="image" href="assets/images/portrait-main.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/translations.js" defer></script>
   <script src="assets/js/app.js" defer></script>
 </head>
 <body>
   <a data-copy="skip" class="skip" href="#main">Skip to content</a>
-  <header class="masthead wrap">
+  <header class="masthead wrap" id="page-top" tabindex="-1">
     <a class="wordmark" href="#home" data-copy="name">Adina Nurbergenova</a>
     <div class="language" hidden>
       <div class="language-options" role="group" aria-label="Language" data-label="languages">
-        <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-        <button type="button" data-language="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
-        <button type="button" data-language="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KZ</button>
+        <button type="button" data-language="en" lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
+        <button type="button" data-language="ru" lang="ru" aria-label="RU — Русский" aria-pressed="false">RU</button>
+        <button type="button" data-language="kk" lang="kk" aria-label="KZ — Қазақша" aria-pressed="false">KZ</button>
       </div>
     </div>
     <button data-copy="menu" class="menu-toggle" type="button" aria-controls="section-nav" aria-expanded="false" hidden>Menu</button>
@@ -48,7 +49,7 @@
       </div>
       <div class="hero-collage">
         <div class="sticker-strip hero-stickers" aria-hidden="true"><svg class="sticker float-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg><svg class="sticker sway-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#bow"/></svg></div>
-        <figure class="media hero-portrait" data-image="portrait-main.webp" data-image-label="portraitMain" data-loading="eager">
+        <figure class="media hero-portrait" data-image="portrait-main.webp" data-public-image data-width="1400" data-height="1050" data-image-label="portraitMain" data-loading="eager">
           <figcaption><span data-copy="portraitMain">Main portrait of Adina</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
         <div class="sticker-strip hero-stickers hero-stickers-bottom" aria-hidden="true"><svg class="sticker float-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg></div>
@@ -61,7 +62,7 @@
           <p data-copy="biography">I am a third-year Information Systems student at KBTU. My interest in technology began during my school years, when I discovered programming and web development. At university, I became interested in Java and data analytics. I am currently exploring data engineering and discovering which area of IT suits me best.</p>
           <div class="sticker-strip about-stickers" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#book-stack"/></svg><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#tea"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg><svg class="sticker sway-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#flower"/></svg></div>
         </div>
-        <figure class="media about-portrait" data-image="portrait-about.webp" data-image-label="portraitAbout" data-loading="lazy">
+        <figure class="media about-portrait" data-image="portrait-about.webp" data-public-image data-width="720" data-height="1280" data-image-label="portraitAbout" data-loading="lazy">
           <figcaption><span data-copy="portraitAbout">Adina’s About portrait</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
       </div>
@@ -107,7 +108,7 @@
       <div class="project-grid">
         <article class="project">
           <div class="sticker-strip project-stickers" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-yellow"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#book-stack"/></svg></div>
-          <figure class="media project-cover" data-image="reading-home.webp" data-image-label="readingHome" data-loading="lazy">
+          <figure class="media project-cover" data-image="reading-home.webp" data-public-image data-width="1500" data-height="741" data-image-label="readingHome" data-loading="lazy">
           <figcaption><span data-copy="readingHome">Reading tracker home page</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
           <div class="project-copy">
@@ -119,10 +120,10 @@
             <details class="gallery" hidden>
               <summary data-copy="screenshots">View screenshots</summary>
               <div class="gallery-grid" role="group" aria-label="Project screenshots" data-label="gallery">
-                <figure class="media" data-image="reading-catalog.webp" data-image-label="readingCatalog" data-loading="lazy">
+                <figure class="media" data-image="reading-catalog.webp" data-public-image data-width="1500" data-height="741" data-image-label="readingCatalog" data-loading="lazy">
           <figcaption><span data-copy="readingCatalog">Book catalog</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
-                <figure class="media" data-image="reading-detail.webp" data-image-label="readingDetail" data-loading="lazy">
+                <figure class="media" data-image="reading-detail.webp" data-public-image data-width="1500" data-height="741" data-image-label="readingDetail" data-loading="lazy">
           <figcaption><span data-copy="readingDetail">Book detail page</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
               </div>
@@ -131,7 +132,7 @@
         </article>
         <article class="project">
           <div class="sticker-strip project-stickers" aria-hidden="true"><svg class="sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#sparkles"/></svg><svg class="sticker extra-sticker" aria-hidden="true" focusable="false"><use href="assets/decor/stickers.svg#star-blue"/></svg></div>
-          <figure class="media project-cover" data-image="university-blocking.webp" data-image-label="universityBlocking" data-loading="lazy">
+          <figure class="media project-cover" data-image="university-blocking.webp" data-public-image data-width="815" data-height="408" data-image-label="universityBlocking" data-loading="lazy">
           <figcaption><span data-copy="universityBlocking">Account blocking in the console</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
           <div class="project-copy">
@@ -142,10 +143,10 @@
             <details class="gallery" hidden>
               <summary data-copy="screenshots">View screenshots</summary>
               <div class="gallery-grid" role="group" aria-label="Project screenshots" data-label="gallery">
-                <figure class="media" data-image="university-roles.webp" data-image-label="universityRoles" data-loading="lazy">
+                <figure class="media" data-image="university-roles.webp" data-public-image data-width="687" data-height="163" data-image-label="universityRoles" data-loading="lazy">
           <figcaption><span data-copy="universityRoles">Administrator menu</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
-                <figure class="media" data-image="university-teacher.webp" data-image-label="universityTeacher" data-loading="lazy">
+                <figure class="media" data-image="university-teacher.webp" data-public-image data-width="685" data-height="183" data-image-label="universityTeacher" data-loading="lazy">
           <figcaption><span data-copy="universityTeacher">Teacher menu</span><span class="media-status" data-copy="pending">Pending publication approval</span></figcaption>
         </figure>
               </div>
@@ -266,5 +267,13 @@
       <p data-copy="privacyText">This portfolio is intended for educational and professional purposes. It does not require registration or directly collect personal information from visitors. The website may store the selected language locally in the browser. External websites and the hosting provider may have their own privacy practices.</p>
     </section>
   </footer>
+  <a class="back-to-top" href="#page-top" aria-label="Back to top" data-label="backToTop" inert>
+    <span class="back-to-top-face">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="back-to-top-arrow" d="M13 24V9m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="back-to-top-sparkle" d="M25 4q-1 4-5 5 4 1 5 5 1-4 5-5-4-1-5-5Z" fill="#badbf7" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </a>
 </body>
 </html>

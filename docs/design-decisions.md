@@ -1,52 +1,30 @@
 3.6 Software Architecture**
 
-The proposed website follows a lightweight client-side architecture. Static files are hosted on InfinityFree and delivered to the visitor's browser through HTTPS.
+The portfolio follows a lightweight client-side architecture. Static files are hosted on InfinityFree and delivered to the visitor's browser through HTTPS.
 
-HTML defines the semantic structure of the website. CSS controls its visual appearance and responsive layouts. JavaScript manages language switching, mobile navigation, and project screenshot interactions.
+HTML defines the semantic structure of the website. CSS controls its visual appearance and responsive layouts. JavaScript manages language switching, mobile navigation, public image loading and Back to Top. The screenshot galleries use native HTML details and summary elements.
 
 Multilingual content is maintained separately from the presentation layer. The selected language may be stored using the browser's localStorage mechanism.
 
 No application database, server-side authentication, or custom backend is required for the planned functionality.
 
-### **Repository structure**
+### Repository structure
 
-```
-adina-portfolio/
-│
-├── index.html
-├── README.md
-├── AGENTS.md
-├── LICENSE
-├── .gitignore
-│
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   ├── js/
-│   │   ├── translations.js
-│   │   └── app.js
-│   └── images/
-│       ├── portrait-main.webp
-│       ├── portrait-about.webp
-│       └── projects/
-│
-├── docs/
-│   ├── requirements.md
-│   ├── backlog.md
-│   ├── privacy-review.md
-│   ├── design-decisions.md
-│   ├── asset-inventory.md
-│   ├── ai-workflow.md
-│   └── diagrams/
-│       ├── use-case.puml
-│       └── components.puml
-│
-└── tests/
-    ├── test-plan.md
-    └── test-results.md
+```text
+index.html
+assets/
+  css/styles.css
+  js/app.js
+  js/translations.js
+  decor/stickers.svg
+  images/               Approved WebP portraits and screenshots
+preview.py              Loopback staging and optional private-preview tooling
+docs/                   Requirements, release notes, permissions and diagrams
+tests/                  Test plan, evidence, Lighthouse JSON and traceability
+deployment.zip          Local production archive
 ```
 
-Это также соответствует принципам **Agent-Ready Codebases** из Lecture 10: понятная структура, документация и возможность проверять изменения.
+The public archive carries only the production HTML, CSS, JavaScript, sticker SVG and eight approved WebPs. The source includes Back to Top behavior, and the optional local preview supports private audio. Private media and its playback code are excluded from the release archive. See [license and attribution](license-and-attribution.md).
 
 ## **3.7 Architecture Design Decisions**
 

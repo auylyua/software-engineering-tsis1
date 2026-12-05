@@ -6,3 +6,17 @@ private-evidence/
 .env.*
 node_modules/
 .DS_Store
+
+# Local media, credentials and build artifacts
+*.mp3
+*.pem
+*.key
+*.pfx
+*.p12
+.ftpconfig
+__pycache__/
+*.pyc
+/Microsoft/
+/deployment.zip
+/deployment.candidate.zip
+/adina-release-*.zip

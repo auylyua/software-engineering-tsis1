@@ -9,7 +9,7 @@
 | Academic project descriptions       | Public                    |
 | Personal interests                  | Public                    |
 | GitHub and LinkedIn                 | Public                    |
-| Personal photographs                | Public after approval     |
+| Personal photographs                | Two prepared portraits approved for publication |
 | Student ID                          | Omitted                   |
 | Academic grades and GPA             | Omitted                   |
 | Original academic transcript        | Omitted                   |
@@ -47,3 +47,7 @@ This portfolio is intended for educational and professional purposes. It does no
 Это проект будущего заявления о конфиденциальности. После реализации проверим, соответствует ли оно фактическому поведению сайта.
 
 # **
+
+## v1.0 publication boundary
+
+The owner approved the two prepared portraits and six prepared screenshots. See [asset inventory](asset-inventory.md). The public ZIP excludes audio recordings, private evidence, preview tooling and Git metadata. [Hosting verification](hosting-verification.md) records the provider's browser check separately from portfolio behavior.

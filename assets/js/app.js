@@ -68,6 +68,11 @@ activeMedia.forEach((figure) => {
   const status = figure.querySelector(".media-status");
   image.alt = portfolioTranslations[document.documentElement.lang][figure.dataset.imageLabel];
   image.loading = figure.dataset.loading;
+  image.width = Number(figure.dataset.width);
+  image.height = Number(figure.dataset.height);
+  if (image.loading === "eager") {
+    image.fetchPriority = "high";
+  }
   image.addEventListener("load", () => {
     figure.classList.add("has-image");
     status.hidden = true;
@@ -122,6 +127,66 @@ nav.addEventListener("click", (event) => {
 
 mobile.addEventListener("change", syncMenu);
 syncMenu();
+
+const backToTop = document.querySelector(".back-to-top");
+const pageTop = document.querySelector("#page-top");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+let backToTopVisible = false;
+function syncBackToTop() {
+  const visible = window.scrollY >= (backToTopVisible ? 360 : 400);
+  if (visible === backToTopVisible) {
+    return;
+  }
+  if (!visible && document.activeElement === backToTop) {
+    pageTop.focus({ preventScroll: true });
+  }
+  backToTop.inert = !visible;
+  backToTop.classList.toggle("is-visible", visible);
+  backToTopVisible = visible;
+}
+
+let scrollFrame = 0;
+function queueBackToTop() {
+  if (!scrollFrame) {
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      syncBackToTop();
+    });
+  }
+}
+
+window.addEventListener("scroll", queueBackToTop, { passive: true });
+window.addEventListener("resize", queueBackToTop);
+window.addEventListener("pageshow", queueBackToTop);
+let touchPressStarted = 0;
+let touchReleaseTimer = 0;
+backToTop.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch" && !reducedMotion.matches) {
+    clearTimeout(touchReleaseTimer);
+    touchPressStarted = performance.now();
+    backToTop.classList.add("is-touch-pressed");
+  }
+});
+
+function releaseBackToTopPress(event) {
+  if (event.pointerType !== "touch" || !touchPressStarted) {
+    return;
+  }
+  // Give a quick tap enough time to show a press before the face returns.
+  const remaining = Math.max(0, 110 - (performance.now() - touchPressStarted));
+  touchPressStarted = 0;
+  touchReleaseTimer = setTimeout(() => backToTop.classList.remove("is-touch-pressed"), remaining);
+}
+
+backToTop.addEventListener("pointerup", releaseBackToTopPress);
+backToTop.addEventListener("pointercancel", releaseBackToTopPress);
+backToTop.addEventListener("click", (event) => {
+  event.preventDefault();
+  pageTop.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+});
+queueBackToTop();
 
 if (localMedia) {
   const previewLimit = 30;

@@ -3,6 +3,7 @@
 // English HTML provides the same content when JavaScript is unavailable.
 const portfolioTranslations = {
   "en": {
+    "backToTop": "Back to top",
     "hobbyMusic": "Music",
     "hobbyFilm": "Anime and movies",
     "hobbyFamily": "Family conversations",
@@ -97,6 +98,7 @@ const portfolioTranslations = {
     "universityTeacher": "Teacher menu"
   },
   "ru": {
+    "backToTop": "Вернуться наверх",
     "hobbyMusic": "Музыка",
     "hobbyFilm": "Аниме и фильмы",
     "hobbyFamily": "Разговоры с семьёй",
@@ -191,6 +193,7 @@ const portfolioTranslations = {
     "mediaMissing": "Изображение недоступно"
   },
   "kk": {
+    "backToTop": "Бет басына оралу",
     "hobbyMusic": "Музыка",
     "hobbyFilm": "Аниме мен фильмдер",
     "hobbyFamily": "Отбасымен әңгімелесу",

@@ -49,7 +49,9 @@ def stage_preview(destination, include_media):
         copy_optional_media(
             ROOT / "private-assets" / "audio", destination / "preview-media" / "audio", PREVIEW_AUDIO
         )
-        page.write_text(html.replace("<body>", '<body data-local-media>', 1), encoding="utf-8")
+        html = html.replace("<body>", '<body data-local-media>', 1)
+        html = html.replace('href="assets/images/portrait-main.webp"', 'href="preview-media/portrait-main.webp"', 1)
+        page.write_text(html, encoding="utf-8")
     else:
         approved = ApprovedImages()
         approved.feed(html)
@@ -72,13 +74,13 @@ def copy_optional_media(source, destination, filenames):
     for filename in filenames:
         original = source / filename
         if not original.is_file():
-            print(f"Optional media unavailable: {filename}", flush=True)
+            print(f"Optional media unavailable: {filename!a}", flush=True)
             continue
         destination.mkdir(parents=True, exist_ok=True)
         try:
             copyfile(original, destination / filename)
         except FileNotFoundError:
-            print(f"Optional media unavailable: {filename}", flush=True)
+            print(f"Optional media unavailable: {filename!a}", flush=True)
 
 
 class PreviewRequestHandler(SimpleHTTPRequestHandler):
